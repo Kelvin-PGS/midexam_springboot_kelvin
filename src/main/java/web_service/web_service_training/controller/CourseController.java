@@ -16,7 +16,7 @@ public class CourseController {
     // Buat ngasih ID otomatis ke setiap course baru
     private int currentId = 1;
 
-    // CREATE (POST) → buat nambah data course baru
+    // CREATE (POST) = buat nambah data course baru
     @PostMapping
     public Course createCourse(@RequestBody Course course) {
         // Kasih ID unik otomatis ke course yang baru
@@ -27,14 +27,14 @@ public class CourseController {
         return course;
     }
 
-    // READ ALL (GET) → buat ngambil semua data course
+    // READ ALL (GET) = buat ngambil semua data course
     @GetMapping
     public List<Course> getAllCourses() {
         // Balikin semua course yang udah ada
         return courses;
     }
 
-    // READ BY ID (GET) → buat ngambil satu course berdasarkan ID
+    // READ BY ID (GET) = buat ngambil satu course berdasarkan ID
     @GetMapping("/{id}")
     public Course getCourseById(@PathVariable int id) {
         // Cari course yang ID-nya sama kayak yang diminta
@@ -63,7 +63,7 @@ public class CourseController {
         return null;
     }
 
-    // DELETE (DELETE) → buat hapus course berdasarkan ID
+    // DELETE (DELETE) = buat hapus course berdasarkan ID
     @DeleteMapping("/{id}")
     public String deleteCourse(@PathVariable int id) {
         // Hapus course yang ID-nya sama

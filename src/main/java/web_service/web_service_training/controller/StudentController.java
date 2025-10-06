@@ -11,13 +11,13 @@ import java.util.Optional;
 @RequestMapping("/students")
 public class StudentController {
 
-    // Tempat buat nyimpen semua data student (sementara, belum pakai database)
+    // Tempat untuk menyimpan  semua data student
     private List<Student> students = new ArrayList<>();
 
-    // Buat ngasih ID otomatis ke setiap student baru
+    // untuk ngasih ID otomatis ke setiap student baru
     private int currentId = 1;
 
-    // CREATE (POST) → buat nambah data student baru
+    // CREATE (POST) = buat nambah data student baru
     @PostMapping
     public Student createStudent(@RequestBody Student student) {
         // Kasih ID otomatis ke student yang baru
@@ -28,14 +28,14 @@ public class StudentController {
         return student;
     }
 
-    // READ ALL (GET) → buat ngambil semua data student
+    // READ ALL (GET) = buat ngambil semua data student
     @GetMapping
     public List<Student> getAllStudents() {
         // Balikin semua data student yang udah ada
         return students;
     }
 
-    // READ BY ID (GET) → buat ngambil data student berdasarkan ID (pakai path)
+    // READ BY ID (GET) = buat ngambil data student berdasarkan ID (pakai path)
     @GetMapping("/{id}")
     public Student getStudentById(@PathVariable int id) {
         // Cari student yang ID-nya sama kayak yang diminta
@@ -46,7 +46,7 @@ public class StudentController {
         return student.orElse(null);
     }
 
-    // READ BY PARAM (GET) → buat ngambil data student pakai parameter (contoh tambahan)
+    // READ BY PARAM (GET) = buat ngambil data student pakai parameter (contoh tambahan)
     @GetMapping("/param")
     public Student getStudentByIdParam(@RequestParam int id, @RequestParam String name) {
         // Cari student yang ID-nya sama (parameter name cuma contoh aja)
@@ -57,7 +57,7 @@ public class StudentController {
         return student.orElse(null);
     }
 
-    // UPDATE (PUT) → buat ngedit data student berdasarkan ID
+    // UPDATE (PUT) = buat ngedit data student berdasarkan ID
     @PutMapping("/{id}")
     public Student updateStudent(@PathVariable int id, @RequestBody Student updatedStudent) {
         // Cek satu-satu student di list
@@ -74,7 +74,7 @@ public class StudentController {
         return null;
     }
 
-    // DELETE (DELETE) → buat hapus data student berdasarkan ID
+    // DELETE (DELETE) = buat hapus data student berdasarkan ID
     @DeleteMapping("/{id}")
     public String deleteStudent(@PathVariable int id) {
         // Hapus student yang ID-nya sama

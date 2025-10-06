@@ -1,22 +1,22 @@
 package web_service.web_service_training.model;
 
 public class Course {
-    // Ini buat menyimpan ID unik dari setiap mata kuliah
+    // Ini untuk menyimpan ID unik dari setiap mata kuliah
     private int id;
 
-    // Nama mata kuliah (contoh: Pemrograman Mobile)
+    // Nama mata kuliah
     private String name;
 
-    // Kode mata kuliah (contoh: CS301)
+    // Kode mata kuliah
     private String code;
 
     // Jumlah SKS dari mata kuliah
     private int credit;
 
-    // Constructor kosong → wajib ada biar data dari JSON bisa dibaca sama Spring
+    // Constructor kosong = wajib ada biar data dari JSON bisa dibaca sama Spring
     public Course() {}
 
-    // Constructor lengkap → dipakai kalau kita mau langsung buat objek course lengkap
+    // Constructor lengkap = dipakai kalau kita mau langsung buat objek course lengkap
     public Course(int id, String name, String code, int credit) {
         this.id = id;              // Set ID mata kuliah
         this.name = name;          // Set nama mata kuliah

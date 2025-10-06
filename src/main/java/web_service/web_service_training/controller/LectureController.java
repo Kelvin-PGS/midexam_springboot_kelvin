@@ -16,7 +16,7 @@ public class LectureController {
     // Buat ngasih ID otomatis ke setiap lecture baru
     private int currentId = 1;
 
-    // CREATE (POST) → buat nambah data lecture baru
+    // CREATE (POST) = buat nambah data lecture baru
     @PostMapping
     public Lecture createLecture(@RequestBody Lecture lecture) {
         // Kasih ID otomatis ke lecture yang baru
@@ -27,14 +27,14 @@ public class LectureController {
         return lecture;
     }
 
-    // READ ALL (GET) → buat ngambil semua data lecture
+    // READ ALL (GET) = buat ngambil semua data lecture
     @GetMapping
     public List<Lecture> getAllLectures() {
         // Balikin semua data lecture yang ada di list
         return lectures;
     }
 
-    // READ BY ID (GET) → buat ngambil data lecture berdasarkan ID-nya
+    // READ BY ID (GET) = buat ngambil data lecture berdasarkan ID-nya
     @GetMapping("/{id}")
     public Lecture getLectureById(@PathVariable int id) {
         // Cari lecture yang ID-nya sama kayak yang diminta
@@ -45,7 +45,7 @@ public class LectureController {
         return lecture.orElse(null);
     }
 
-    // UPDATE (PUT) → buat ngedit data lecture yang udah ada
+    // UPDATE (PUT) = buat ngedit data lecture yang udah ada
     @PutMapping("/{id}")
     public Lecture updateLecture(@PathVariable int id, @RequestBody Lecture updatedLecture) {
         // Loop buat nyari lecture yang ID-nya sama
@@ -62,7 +62,7 @@ public class LectureController {
         return null;
     }
 
-    // DELETE (DELETE) → buat hapus data lecture berdasarkan ID
+    // DELETE (DELETE) = buat hapus data lecture berdasarkan ID
     @DeleteMapping("/{id}")
     public String deleteLecture(@PathVariable int id) {
         // Hapus lecture yang punya ID sesuai
